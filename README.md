@@ -1,16 +1,28 @@
-# React + Vite
+# SalvaBite
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Plataforma para rescatar excedentes alimentarios de negocios locales de Manta. Su lema: **“La comida merece una segunda oportunidad.”**
 
-Currently, two official plugins are available:
+## Funcionalidades MVP
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Registro, inicio y cierre de sesión con roles de cliente y negocio.
+- Catálogo público con búsqueda, filtros y detalle de ofertas.
+- Panel de negocio: establecimiento, publicación con foto en Supabase Storage, gestión de ofertas, reservas y confirmación de retiro.
+- Panel de cliente: reserva con código de retiro y cancelación.
+- Reservas atómicas en PostgreSQL: no permite exceder inventario ni duplicar reservas pendientes; las cancelaciones restauran disponibilidad.
+- RLS, Storage policies y Realtime de ofertas.
 
-## React Compiler
+## Ejecutar
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+npm run dev
+```
 
-## Expanding the Oxlint configuration
+Configura estas variables en `.env.local` y también en Vercel:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```env
+VITE_SUPABASE_URL=https://tu-proyecto.supabase.co
+VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_tu_clave_publica
+```
+
+Los scripts de base de datos están en `supabase/`. El proyecto Supabase conectado ya tiene aplicadas las migraciones.
